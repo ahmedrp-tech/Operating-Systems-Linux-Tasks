@@ -121,7 +121,7 @@ def calculate_averages(times):
 # Main function
 def main():
     print("Priority Scheduling (Preemptive)")
-    print("Welcome,sir <3")
+    print("Welcome, sir.")
     processes = get_process_details()
 
     # Perform scheduling
@@ -162,7 +162,6 @@ def save_results_to_file(processes, avg_waiting_time, avg_turnaround_time, avg_r
         f.write(f"\nAverage Turnaround Time: {avg_turnaround_time:.2f}")
         f.write(f"\nAverage Response Time: {avg_response_time:.2f}")
     print(f"\nResults saved to {filename}")
-    print("successfully Code <3")
 
 if __name__ == "__main__":
     main()
