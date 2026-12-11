@@ -14,7 +14,7 @@ A console program with three roles, each allowed a different set of operations:
 | Moderator | search inside a file for a keyword, read a file |
 | Player | append data to a file |
 
-The implementation is plain POSIX: `creat`/`unlink`, `mkdir`/`rmdir`, `symlink`, `chmod`, `rename`, `read`/`write`, and `access`-style checks for existence. Each operation prints its own success or failure line, so a failed `chmod` or a missing source file is visible instead of silent.
+The implementation is plain POSIX: `fopen`/`fclose` for content, `remove` for deletion, `mkdir`/`rmdir`, `symlink`, `chmod`, `rename`, and a byte loop for copying. Each operation prints its own success or failure line, so a failed `chmod` or a missing source file is visible instead of silent.
 
 ```bash
 gcc "C OS.c" -o os_tasks
