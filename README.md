@@ -1,88 +1,49 @@
-# Operating Systems Projects (Linux)
+# Operating systems coursework: a POSIX file manager and a preemptive scheduler
 
-This repository contains assignments and small projects developed for the **Operating Systems (OS)** course.  
-All projects were tested and executed in a **Linux-based environment**, demonstrating core OS concepts such as:
+Two assignments from an Operating Systems course, both built and run on Linux. One is a C program that manages files and directories through POSIX calls with three user roles; the other is a Python simulator for preemptive priority scheduling that reports waiting, turnaround and response times.
 
-- Process creation and management
-- Scheduling mechanisms
-- Inter-Process Communication (IPC)
-- Threads & Synchronization
-- File handling
-- System calls
-- Memory management basics
+Both were group assignments; contributor names are kept in the source comments (`C OS.c` role sections, `PROJECT.py` task headers).
 
----
+## 1. `C OS.c`: role-based file manager
 
-## 📦 Project Structure
-/project-root
-│
-├── C/ # C-based OS assignments
-├── Python/ # Python scripts related to OS topics
-└── README.md # Documentation
+A console program with three roles, each allowed a different set of operations:
 
-yaml
-Copy code
-> **Note:** Actual folder contents may vary depending on assignment submissions.
+| Role | Allowed operations |
+| --- | --- |
+| Admin | create and delete files and folders, copy, move, create symbolic links, change permissions |
+| Moderator | search inside a file for a keyword, read a file |
+| Player | append data to a file |
 
----
+The implementation is plain POSIX: `creat`/`unlink`, `mkdir`/`rmdir`, `symlink`, `chmod`, `rename`, `read`/`write`, and `access`-style checks for existence. Each operation prints its own success or failure line, so a failed `chmod` or a missing source file is visible instead of silent.
 
-## 🧰 Requirements
+```bash
+gcc "C OS.c" -o os_tasks
+./os_tasks
+```
 
-To build and run the projects, you need:
+## 2. `PROJECT.py`: preemptive priority scheduling
 
-### **For Linux**
-- `gcc` for compiling C files
-- `python3` for Python-based tasks
-- `make` (optional for automation)
+Takes a list of processes with arrival time, burst time and priority (lower number means higher priority), simulates preemptive priority scheduling, and prints a Gantt-style table plus the averages.
 
-Install example for Ubuntu/Debian:
-``bash
-sudo apt update
-sudo apt install build-essential python3
-▶️ Usage
-Compile & Run C Programs
-bash
-Copy code
-gcc file.c -o program
-./program
-Run Python Scripts
-bash
-Copy code
+- Input validation loop, so a bad entry does not end the run.
+- Per-process waiting time, turnaround time and response time, then the three averages.
+- Optional save of the results to a text file.
+- Tables are rendered with `tabulate`.
+
+```bash
+pip install tabulate
 python3 PROJECT.py
-📁 OS Concepts Demonstrated
-Feature	Description
-Processes	Forking, execution, and termination
-Scheduling	Round-Robin, Priority scheduling (if applicable)
-IPC	Pipes, shared memory, or signals
-File I/O	Reading & writing Linux files
-System Calls	Using fork(), exec(), wait(), etc.
-Threads	POSIX threads and synchronization primitives
-Memory	Allocations, buffers, stack/heap basics
+```
 
-🖥️ Environment & Compatibility
-These projects were executed and tested on:
+## Files
 
-Ubuntu / Debian
+| File | Contents |
+| --- | --- |
+| `C OS.c` | File manager, role menu, POSIX calls |
+| `PROJECT.py` | Preemptive priority scheduler with result tables |
 
-Linux Kernel-based systems
+## Limits
 
-WSL (Windows Subsystem for Linux) (optional)
-
-Virtual machines running Linux
-
-📜 License
-This repository is intended for educational purposes only as part of the operating systems course.
-
-✍️ Author
-Name: Ahmed Sameh (or your preferred GitHub username)
-
-Course: Operating Systems (OS)
-
-Platform: Linux-based development environment
-
-⭐ Notes
-Source code may include comments explaining OS theory
-
-Behavior may differ slightly depending on kernel/version
-
-Feel free to modify and extend as needed
+- `C OS.c` has no real authentication: the role is picked from a menu, so it demonstrates a permission model rather than enforcing one.
+- `PROJECT.py` models a single CPU with no I/O bursts and no context-switch cost.
+- Both are course-sized programs, not libraries, and neither has tests.
